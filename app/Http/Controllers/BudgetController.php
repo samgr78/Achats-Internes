@@ -15,8 +15,14 @@ class BudgetController extends Controller
 {
     public function index(Request $request): Response
     {
+        $user = $request->user();
+        $canManage = $user->can('manage-budgets');
+
         $budgets = DB::table('services')
             ->leftJoin('envelopes', 'services.id', '=', 'envelopes.service_id')
+            ->when(! $canManage, fn ($query) => $query->whereIn('services.id', DB::table('service_validator')
+                ->where('validator_id', $user->id)
+                ->select('service_id')))
             ->orderBy('services.name')
             ->orderByDesc('envelopes.starts_on')
             ->get([
@@ -32,7 +38,7 @@ class BudgetController extends Controller
 
         return Inertia::render('Budgets/Index', [
             'budgets' => $budgets,
-            'storeUrl' => route('budgets.store', absolute: false),
+            'storeUrl' => $canManage ? route('budgets.store', absolute: false) : null,
             'notice' => $request->session()->get('budget_notice'),
         ]);
     }

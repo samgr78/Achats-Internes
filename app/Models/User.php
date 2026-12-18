@@ -19,6 +19,7 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     protected $attributes = [
+        'first_name' => null,
         'role' => Role::Requester->value,
         'is_active' => true,
     ];

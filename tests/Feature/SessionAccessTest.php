@@ -75,7 +75,7 @@ class SessionAccessTest extends TestCase
     {
         $this->get(route('budgets.index'))->assertRedirect(route('login'));
 
-        $this->actingAs(User::factory()->create(['role' => Role::Validator]));
+        $this->actingAs(User::factory()->create(['role' => Role::Requester]));
 
         $this->get(route('budgets.index'))->assertForbidden();
         $this->post(route('budgets.store'))->assertForbidden();

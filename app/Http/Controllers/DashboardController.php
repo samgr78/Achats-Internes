@@ -14,8 +14,11 @@ class DashboardController extends Controller
     public function __invoke(Request $request): Response
     {
         return Inertia::render('Dashboard', [
-            'budgetsUrl' => $request->user()->can('manage-budgets')
+            'budgetsUrl' => $request->user()->can('view-budgets')
                 ? route('budgets.index', absolute: false)
+                : null,
+            'assignmentsUrl' => $request->user()->can('manage-budgets')
+                ? route('service-validators.index', absolute: false)
                 : null,
         ]);
     }

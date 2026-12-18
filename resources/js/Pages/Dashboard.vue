@@ -5,6 +5,7 @@ import AppHeader from '../Components/AppHeader.vue';
 defineProps({
     account: { type: Object, required: true },
     budgetsUrl: { type: String, default: null },
+    assignmentsUrl: { type: String, default: null },
 });
 </script>
 
@@ -21,6 +22,9 @@ defineProps({
                 <h2 id="budgets-title" class="text-lg font-semibold">Services et budgets</h2>
                 <Link :href="budgetsUrl" class="mt-3 inline-block rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900">
                     Ouvrir les budgets
+                </Link>
+                <Link v-if="assignmentsUrl" :href="assignmentsUrl" class="mt-3 block text-sm font-medium text-emerald-800 underline">
+                    Affecter les valideurs aux services
                 </Link>
             </section>
             <p v-else class="mt-7 text-sm text-slate-600">Aucune action disponible pour ce rôle pour le moment.</p>

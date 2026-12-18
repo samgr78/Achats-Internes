@@ -19,7 +19,7 @@ class HandleInertiaRequests extends Middleware
                 }
 
                 return [
-                    'name' => $user->name,
+                    'name' => trim($user->first_name.' '.$user->name),
                     'role' => $user->role->label(),
                     'dashboardUrl' => route('dashboard', absolute: false),
                     'logoutUrl' => route('logout', absolute: false),

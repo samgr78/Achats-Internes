@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Enums\Role;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -22,6 +23,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Model::shouldBeStrict(! $this->app->isProduction());
+        Gate::define('view-budgets', fn (User $user): bool => $user->is_active
+            && in_array($user->role, [Role::Administrator, Role::Validator], true));
         Gate::define('manage-budgets', fn (User $user): bool => $user->is_active && $user->role === Role::Administrator);
     }
 }

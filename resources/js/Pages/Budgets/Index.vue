@@ -5,7 +5,7 @@ import AppHeader from '../../Components/AppHeader.vue';
 
 const props = defineProps({
     budgets: { type: Array, required: true },
-    storeUrl: { type: String, required: true },
+    storeUrl: { type: String, default: null },
     notice: { type: String, default: null },
 });
 
@@ -55,11 +55,11 @@ function save() {
                 </div>
             </dl>
 
-            <div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_21rem]">
+            <div class="grid items-start gap-6" :class="{ 'xl:grid-cols-[minmax(0,1fr)_21rem]': storeUrl }">
                 <section aria-labelledby="budget-list" class="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white">
                     <h2 id="budget-list" class="px-5 py-4 text-lg font-semibold">Enveloppes par service</h2>
                     <p v-if="budgets.length === 0" class="border-t border-slate-200 px-5 py-8 text-sm text-slate-600">
-                        Aucun service enregistré. Utilise le formulaire pour ajouter le premier.
+                        {{ storeUrl ? 'Aucun service enregistré.' : 'Aucun service ne t’est affecté.' }}
                     </p>
                     <div v-else class="overflow-x-auto">
                         <table class="w-full min-w-[37rem] border-collapse text-left text-sm">
@@ -93,7 +93,7 @@ function save() {
                     </div>
                 </section>
 
-                <section aria-labelledby="new-service" class="rounded-xl border border-slate-200 bg-white p-5">
+                <section v-if="storeUrl" aria-labelledby="new-service" class="rounded-xl border border-slate-200 bg-white p-5">
                     <h2 id="new-service" class="text-lg font-semibold">Nouveau service</h2>
                     <p class="mt-1 text-sm text-slate-600">Ajoute un service et sa première enveloppe.</p>
 
